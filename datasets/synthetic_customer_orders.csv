@@ -1,0 +1,11 @@
+order_id,customer_name,city,amount,status
+O001," Asha ",Pune,1200,Completed
+O002,Ravi," Mumbai ",850,completed
+O003,,Delhi,600,Pending
+O004,Neha,Pune,not_available,Completed
+O005,Imran,,450,Cancelled
+O006,Meera,Chennai,700,completed
+O007,Kiran,Delhi,900,COMPLETED
+O007,Kiran,Delhi,900,COMPLETED
+O008,Dev,Mumbai,,Pending
+O009,"  Sara  ","  Jaipur  ",500," COMPLETED "
