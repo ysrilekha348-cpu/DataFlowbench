@@ -15,8 +15,8 @@ This catalog lists the current illustrative task items. These tasks are syntheti
 ## Current coverage note
 The city-revenue and category-revenue tasks reuse the same small synthetic transaction dataset. They test different grouping dimensions but do not provide independent dataset diversity.
 
-## Planned next task families
-- Multi-step reporting with evidence and limitations
+## Unified evaluation
+All seven task families are registered in the unified command-line runner. See [`docs/unified-runner.md`](../../docs/unified-runner.md) for usage.
 
 ## Caution
 The current tasks are small, hand-authored examples. A research-grade benchmark will require larger and more diverse datasets, independently checked references, task difficulty calibration, contamination controls, and evaluation with multiple agents.
