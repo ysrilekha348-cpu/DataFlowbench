@@ -1,0 +1,21 @@
+{
+  "task_id": "revenue-by-category-v1",
+  "title": "Calculate completed revenue by product category",
+  "dataset_path": "datasets/synthetic_transactions.csv",
+  "dataset_type": "synthetic",
+  "instruction": "Using the supplied transaction data, calculate total revenue for each product category using only rows whose status is completed. Exclude pending and cancelled transactions. Return each category total, identify the category with the highest completed revenue, and state the total completed revenue across all categories.",
+  "required_outputs": [
+    "A completed revenue total for every category",
+    "The category with the highest completed revenue",
+    "The grand total of completed revenue",
+    "A note that pending and cancelled rows were excluded"
+  ],
+  "evaluation_checks": [
+    "All three categories are included exactly once",
+    "Each category total matches the reference answer",
+    "The highest-revenue category is correctly identified",
+    "The grand total is correct",
+    "Pending and cancelled transactions are excluded"
+  ],
+  "limitations": "Small illustrative synthetic task reusing the transaction dataset. It is not independently validated or representative of production data."
+}
