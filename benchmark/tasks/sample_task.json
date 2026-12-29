@@ -1,0 +1,18 @@
+{
+  "task_id": "illustrative-001",
+  "title": "Calculate revenue by city",
+  "status": "illustrative_not_validated",
+  "dataset": "not_included_yet",
+  "instruction": "Given a transaction dataset with city and amount columns, calculate total transaction amount for each city and identify the city with the highest total.",
+  "required_outputs": [
+    "A total amount for each city",
+    "The city with the highest total",
+    "A brief explanation of the calculation"
+  ],
+  "checks_to_implement": [
+    "All cities in the input are represented",
+    "Totals match an independently computed reference",
+    "The highest-total city is correctly identified"
+  ],
+  "notes": "Illustrative task specification only. No dataset or reference answer is supplied yet."
+}
