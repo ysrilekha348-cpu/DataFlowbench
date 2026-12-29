@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "required": [
+    "revenue_by_city",
+    "highest_revenue_city",
+    "excluded_pending_and_cancelled"
+  ],
+  "properties": {
+    "revenue_by_city": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "highest_revenue_city": {
+      "type": "string"
+    },
+    "excluded_pending_and_cancelled": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}
