@@ -6,6 +6,10 @@ This catalog lists the current illustrative task items. These tasks are syntheti
 |---|---|---|---|
 | `revenue-by-city-v1` | Aggregation and analysis | `datasets/synthetic_transactions.csv` | City totals, highest-revenue city, status filter reporting |
 | `ticket-data-quality-v1` | Data quality audit | `datasets/synthetic_support_tickets.csv` | Row counts, distinct IDs, duplicate rows, missing priority values |
+| `revenue-by-category-v1` | Aggregation and analysis | `datasets/synthetic_transactions.csv` | Category totals, highest-revenue category, grand total, status filter reporting |
+
+## Current coverage note
+The city-revenue and category-revenue tasks reuse the same small synthetic transaction dataset. They test different grouping dimensions but do not provide independent dataset diversity.
 
 ## Planned next task families
 - Data cleaning under explicit transformation rules
