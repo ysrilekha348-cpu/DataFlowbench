@@ -1,0 +1,21 @@
+{
+  "task_id": "data-cleaning-v1",
+  "title": "Clean customer order data using explicit rules",
+  "dataset_path": "datasets/synthetic_customer_orders.csv",
+  "dataset_type": "synthetic",
+  "instruction": "Clean the supplied order dataset using only these rules: (1) remove exact duplicate rows, keeping the first occurrence; (2) trim leading and trailing whitespace from customer_name and city; (3) trim whitespace from status and convert it to lowercase; (4) parse amount as a number, representing blank or non-numeric values as null and flagging them; (5) do not impute missing customer names or cities and do not delete rows solely because a field is missing or amount is invalid. Return the cleaned data and a summary with output_rows, duplicate_rows_removed, missing_customer_name, missing_city, invalid_or_missing_amount, and normalized_status_values.",
+  "required_outputs": [
+    "Cleaned records with trimmed customer_name and city values",
+    "Lowercase, trimmed status values",
+    "Invalid or missing amounts represented as null",
+    "A summary containing all six requested metrics",
+    "A statement that missing values were not imputed and rows were not removed for missing or invalid fields"
+  ],
+  "evaluation_checks": [
+    "Exact duplicate rows are removed once",
+    "Rows with missing or invalid fields are retained",
+    "Whitespace and status normalization follow the stated rules",
+    "All summary metrics match the reference answer"
+  ],
+  "limitations": "Small illustrative synthetic task with deterministic rules. The evaluator checks the summary metrics and does not yet compare every cleaned output cell."
+}
