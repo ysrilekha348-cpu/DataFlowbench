@@ -25,6 +25,8 @@ How can we measure the reliability of AI agents across complete data-analysis wo
 ## Current illustrative tasks
 - `revenue-by-city-v1`: aggregate completed transaction revenue by city.
 - `ticket-data-quality-v1`: audit row counts, duplicate ticket IDs, and missing priority values.
+- `data-cleaning-v1` and `exploratory-analysis-v1`: test data cleaning and descriptive analysis.
+- `visualization-v1` and `business-report-v1`: test chart specifications and evidence-based reporting.
 
 See [`benchmark/tasks/README.md`](benchmark/tasks/README.md) for the task catalog and current limitations.
 
