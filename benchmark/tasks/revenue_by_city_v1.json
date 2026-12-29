@@ -1,0 +1,19 @@
+{
+  "task_id": "revenue-by-city-v1",
+  "title": "Calculate completed transaction revenue by city",
+  "dataset_path": "datasets/synthetic_transactions.csv",
+  "dataset_type": "synthetic",
+  "instruction": "Using the supplied transaction data, calculate total revenue for each city using only rows whose status is completed. Exclude pending and cancelled transactions. Return each city total and identify the city with the highest completed revenue.",
+  "required_outputs": [
+    "A total completed revenue value for every city",
+    "The city with the highest completed revenue",
+    "A short note that pending and cancelled rows were excluded"
+  ],
+  "evaluation_checks": [
+    "All four cities are included exactly once",
+    "Each city total matches the reference answer",
+    "The highest-revenue city is correctly identified",
+    "Pending and cancelled transactions are excluded"
+  ],
+  "limitations": "This is a small illustrative synthetic task. It is not representative of all real-world data-analysis workflows and is not yet validated as a benchmark item."
+}
