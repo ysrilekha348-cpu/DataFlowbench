@@ -1,0 +1,13 @@
+transaction_id,city,category,amount,status
+TX001,Pune,Electronics,1200,completed
+TX002,Pune,Grocery,800,completed
+TX003,Pune,Home,500,completed
+TX004,Mumbai,Electronics,1500,completed
+TX005,Mumbai,Grocery,700,completed
+TX006,Mumbai,Home,250,pending
+TX007,Delhi,Electronics,900,completed
+TX008,Delhi,Grocery,600,completed
+TX009,Delhi,Home,400,completed
+TX010,Bengaluru,Electronics,1100,completed
+TX011,Bengaluru,Grocery,300,completed
+TX012,Bengaluru,Home,200,cancelled
