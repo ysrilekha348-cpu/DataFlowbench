@@ -1,0 +1,12 @@
+{
+  "task_id": "revenue-by-category-v1",
+  "revenue_by_category": {
+    "Electronics": 4700,
+    "Grocery": 2400,
+    "Home": 900
+  },
+  "highest_revenue_category": "Electronics",
+  "total_completed_revenue": 8000,
+  "excluded_pending_and_cancelled": true,
+  "calculation_note": "Only completed transactions are included. Pending and cancelled transactions are excluded."
+}
