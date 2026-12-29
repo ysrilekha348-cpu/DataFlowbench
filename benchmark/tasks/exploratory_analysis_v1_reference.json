@@ -1,0 +1,18 @@
+{
+  "completed_transaction_count": 10,
+  "total_completed_revenue": 8000,
+  "mean_transaction_amount": 800,
+  "median_transaction_amount": 750,
+  "minimum_transaction_amount": 300,
+  "maximum_transaction_amount": 1500,
+  "completed_category_counts": {
+    "Electronics": 4,
+    "Grocery": 4,
+    "Home": 2
+  },
+  "all_row_status_counts": {
+    "completed": 10,
+    "pending": 1,
+    "cancelled": 1
+  }
+}
