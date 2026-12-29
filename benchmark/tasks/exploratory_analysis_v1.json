@@ -1,0 +1,21 @@
+{
+  "task_id": "exploratory-analysis-v1",
+  "title": "Profile completed transactions with descriptive statistics",
+  "dataset_path": "datasets/synthetic_transactions.csv",
+  "dataset_type": "synthetic",
+  "instruction": "Perform a concise exploratory analysis of the transaction dataset. For the numeric analysis, include only rows with status equal to completed. Report the number of included transactions, total completed revenue, mean transaction amount, median transaction amount, minimum amount, and maximum amount. Also report the count of completed transactions in each product category. Finally, report the counts of all rows by status in the original dataset. Use the raw amount values without rounding in calculations.",
+  "required_outputs": [
+    "Completed transaction count and total revenue",
+    "Mean, median, minimum, and maximum completed transaction amount",
+    "Completed transaction counts for every product category",
+    "Original dataset row counts for completed, pending, and cancelled statuses",
+    "A clear distinction between the completed-only numeric analysis and all-row status counts"
+  ],
+  "evaluation_checks": [
+    "All descriptive statistics match the reference values",
+    "All category counts match the reference values",
+    "All original status counts match the reference values",
+    "The completed-only filter is applied to numeric and category analysis"
+  ],
+  "limitations": "Small illustrative synthetic dataset. The task evaluates descriptive summaries, not causal reasoning or statistical significance."
+}
