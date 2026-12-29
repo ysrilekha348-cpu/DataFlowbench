@@ -22,6 +22,12 @@ How can we measure the reliability of AI agents across complete data-analysis wo
 - **Reproducibility:** Can the workflow be rerun and its outputs checked?
 - **Communication:** Are assumptions, limitations, and findings explained clearly?
 
+## Current illustrative tasks
+- `revenue-by-city-v1`: aggregate completed transaction revenue by city.
+- `ticket-data-quality-v1`: audit row counts, duplicate ticket IDs, and missing priority values.
+
+See [`benchmark/tasks/README.md`](benchmark/tasks/README.md) for the task catalog and current limitations.
+
 ## Repository status
 This repository currently contains an initial research scaffold and illustrative examples. The benchmark tasks, scoring methodology, and evaluation protocol require further development and validation. No comparative agent results are claimed.
 
