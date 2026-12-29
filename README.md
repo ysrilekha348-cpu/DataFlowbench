@@ -73,3 +73,6 @@ The current repository is a starting point, not a validated benchmark. Sample co
 
 ## License
 To be selected before public release.
+
+## Comparing AI agents
+Before running model comparisons, follow the [AI agent evaluation protocol](docs/agent-evaluation-protocol.md). Run metadata template and storage guidance are in [`experiments/`](experiments/README.md). No cross-agent results are claimed yet.
