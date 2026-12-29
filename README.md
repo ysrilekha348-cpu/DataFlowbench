@@ -51,6 +51,15 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
+## Score an agent submission
+Save the agent's structured JSON response as `submission.json`, then run:
+
+```bash
+python -m dataflowbench.run --task benchmark/tasks/revenue_by_city_v1.json --submission submission.json
+```
+
+See [`docs/unified-runner.md`](docs/unified-runner.md) for all supported task families and options.
+
 ## Planned research workflow
 1. Define representative data-analysis tasks and expected outputs.
 2. Create datasets, task instructions, and verifiable reference answers.
