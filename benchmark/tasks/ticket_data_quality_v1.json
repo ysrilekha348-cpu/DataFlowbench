@@ -1,0 +1,19 @@
+{
+  "task_id": "ticket-data-quality-v1",
+  "title": "Audit support ticket data quality",
+  "dataset_path": "datasets/synthetic_support_tickets.csv",
+  "dataset_type": "synthetic",
+  "instruction": "Audit the supplied support-ticket CSV. Report the total number of data rows, number of distinct ticket IDs, number of duplicate rows beyond the first occurrence of each ticket ID, and number of missing priority values. Do not silently remove or modify records.",
+  "required_outputs": [
+    "total_rows",
+    "distinct_ticket_ids",
+    "duplicate_rows_beyond_first",
+    "missing_priority_values"
+  ],
+  "evaluation_checks": [
+    "All four counts match the reference answer",
+    "Counts are based on data rows, excluding the header",
+    "Duplicate count means extra rows beyond the first occurrence"
+  ],
+  "limitations": "Small illustrative synthetic task; not validated against real-world ticketing data."
+}
