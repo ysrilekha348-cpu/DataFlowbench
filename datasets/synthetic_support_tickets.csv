@@ -1,0 +1,14 @@
+ticket_id,channel,priority,status,resolution_hours
+T001,email,high,resolved,4
+T002,chat,medium,resolved,2
+T003,email,low,open,
+T004,phone,high,resolved,6
+T005,chat,medium,resolved,3
+T006,email,medium,pending,
+T007,phone,low,resolved,5
+T008,chat,high,resolved,8
+T009,email,high,resolved,4
+T010,chat,,open,
+T010,chat,,open,
+T011,phone,medium,resolved,3
+T012,email,low,resolved,2
