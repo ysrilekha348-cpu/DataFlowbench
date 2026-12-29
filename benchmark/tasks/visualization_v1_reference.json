@@ -1,0 +1,16 @@
+{
+  "chart_type": "bar",
+  "x_field": "category",
+  "y_field": "amount",
+  "aggregation": "sum",
+  "filters": {
+    "status": "completed"
+  },
+  "sort_by": "amount",
+  "sort_direction": "descending",
+  "data": [
+    {"category": "Electronics", "amount": 4700},
+    {"category": "Grocery", "amount": 2400},
+    {"category": "Home", "amount": 900}
+  ]
+}
