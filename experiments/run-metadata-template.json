@@ -1,0 +1,33 @@
+{
+  "experiment_id": "replace-with-unique-id",
+  "run_id": "replace-with-unique-run-id",
+  "agent": {
+    "name": "replace-with-agent-name",
+    "provider": "replace-with-provider",
+    "model_version": "replace-with-exact-model-version"
+  },
+  "task_id": "replace-with-task-id",
+  "dataset": {
+    "path": "replace-with-dataset-path",
+    "version_or_sha256": "record-exact-version-or-hash"
+  },
+  "prompts": {
+    "system_prompt_version": "record-version-or-none",
+    "task_prompt_version": "record-version"
+  },
+  "execution": {
+    "tools_available": [],
+    "temperature": null,
+    "max_retries": 0,
+    "started_at_utc": null,
+    "completed_at_utc": null,
+    "latency_seconds": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "estimated_cost_usd": null
+  },
+  "status": "planned",
+  "submission_path": null,
+  "score_path": null,
+  "errors": []
+}
