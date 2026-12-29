@@ -27,7 +27,9 @@ This repository currently contains an initial research scaffold and illustrative
 
 ## Project structure
 ```text
-benchmark/       Example benchmark task
+benchmark/       Benchmark task specifications and reference answers
+datasets/        Synthetic example datasets
+benchmark/       Benchmark task specifications and reference answers
 docs/            Benchmark design notes
 src/             Starter scoring implementation
 tests/           Basic unit tests
