@@ -1,0 +1,30 @@
+{
+  "total_completed_revenue": 8000,
+  "completed_transaction_count": 10,
+  "revenue_by_city": {
+    "Pune": 2500,
+    "Mumbai": 2200,
+    "Delhi": 1900,
+    "Bengaluru": 1400
+  },
+  "revenue_by_category": {
+    "Electronics": 4700,
+    "Grocery": 2400,
+    "Home": 900
+  },
+  "highest_revenue_city": "Pune",
+  "highest_revenue_category": "Electronics",
+  "key_findings": [
+    {"finding": "top_city", "value": "Pune", "evidence_metric": "revenue_by_city"},
+    {"finding": "top_category", "value": "Electronics", "evidence_metric": "revenue_by_category"},
+    {"finding": "total_revenue", "value": 8000, "evidence_metric": "total_completed_revenue"}
+  ],
+  "filter_applied": "status=completed",
+  "excluded_statuses": ["pending", "cancelled"],
+  "currency_unit": "unspecified",
+  "limitations": [
+    "small_synthetic_dataset",
+    "no_cost_data_profit_unavailable",
+    "no_date_field_trend_analysis_unavailable"
+  ]
+}
