@@ -1,0 +1,56 @@
+# DataFlowBench
+
+**A reproducible benchmark for evaluating AI agents on end-to-end data-analysis workflows.**
+
+## Motivation
+AI systems can produce plausible summaries and charts while making mistakes in data cleaning, calculations, or interpretation. DataFlowBench is an early research project exploring how to evaluate whether agents complete multi-step data-analysis tasks correctly, reproducibly, and transparently.
+
+## Research question
+How can we measure the reliability of AI agents across complete data-analysis workflows, rather than judging only the final answer?
+
+## Planned task families
+- Dataset understanding and profiling
+- Data cleaning and transformation
+- Exploratory analysis and statistical reasoning
+- Visualization selection and construction
+- Reporting and evidence-based communication
+
+## Evaluation dimensions
+- **Correctness:** Are calculations and conclusions correct?
+- **Completeness:** Are all required task components addressed?
+- **Data integrity:** Are records and values preserved or changed appropriately?
+- **Reproducibility:** Can the workflow be rerun and its outputs checked?
+- **Communication:** Are assumptions, limitations, and findings explained clearly?
+
+## Repository status
+This repository currently contains an initial research scaffold and illustrative examples. The benchmark tasks, scoring methodology, and evaluation protocol require further development and validation. No comparative agent results are claimed.
+
+## Project structure
+```text
+benchmark/       Example benchmark task
+docs/            Benchmark design notes
+src/             Starter scoring implementation
+tests/           Basic unit tests
+```
+
+## Quick start
+Requires Python 3.10 or newer.
+
+```bash
+python -m pip install -e ".[dev]"
+pytest
+```
+
+## Planned research workflow
+1. Define representative data-analysis tasks and expected outputs.
+2. Create datasets, task instructions, and verifiable reference answers.
+3. Specify scoring rubrics and automated checks.
+4. Pilot the benchmark with a small set of AI agents.
+5. Analyze failure patterns, reliability, and reproducibility.
+6. Publish limitations and revise the benchmark based on evidence.
+
+## Limitations
+The current repository is a starting point, not a validated benchmark. Sample content is illustrative. Reliable conclusions will require carefully curated tasks, independent checks, repeated runs, and documented experiments.
+
+## License
+To be selected before public release.
