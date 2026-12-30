@@ -4,6 +4,75 @@
   "missing_customer_name": 1,
   "missing_city": 1,
   "invalid_or_missing_amount": 2,
-  "normalized_status_values": ["cancelled", "completed", "pending"],
-  "notes": "The duplicate O007 row is removed. O004 has a non-numeric amount and O008 has a blank amount; both are retained with amount represented as null. O003 has a missing customer_name and O005 has a missing city; both rows are retained. No missing values are imputed."
+  "normalized_status_values": [
+    "cancelled",
+    "completed",
+    "pending"
+  ],
+  "cleaned_records": [
+    {
+      "order_id": "O001",
+      "customer_name": "Asha",
+      "city": "Pune",
+      "amount": 1200,
+      "status": "completed"
+    },
+    {
+      "order_id": "O002",
+      "customer_name": "Ravi",
+      "city": "Mumbai",
+      "amount": 850,
+      "status": "completed"
+    },
+    {
+      "order_id": "O003",
+      "customer_name": "",
+      "city": "Delhi",
+      "amount": 600,
+      "status": "pending"
+    },
+    {
+      "order_id": "O004",
+      "customer_name": "Neha",
+      "city": "Pune",
+      "amount": null,
+      "status": "completed"
+    },
+    {
+      "order_id": "O005",
+      "customer_name": "Imran",
+      "city": "",
+      "amount": 450,
+      "status": "cancelled"
+    },
+    {
+      "order_id": "O006",
+      "customer_name": "Meera",
+      "city": "Chennai",
+      "amount": 700,
+      "status": "completed"
+    },
+    {
+      "order_id": "O007",
+      "customer_name": "Kiran",
+      "city": "Delhi",
+      "amount": 900,
+      "status": "completed"
+    },
+    {
+      "order_id": "O008",
+      "customer_name": "Dev",
+      "city": "Mumbai",
+      "amount": null,
+      "status": "pending"
+    },
+    {
+      "order_id": "O009",
+      "customer_name": "Sara",
+      "city": "Jaipur",
+      "amount": 500,
+      "status": "completed"
+    }
+  ],
+  "notes": "The duplicate O007 row is removed. O004 has a non-numeric amount and O008 has a blank amount; both are retained with amount represented as null. O003 has a missing customer_name and O005 has a missing city; both rows are retained. No missing values are imputed. cleaned_records is the exact expected ordered output; blank source fields are represented as empty strings and invalid/missing amounts as JSON null."
 }
