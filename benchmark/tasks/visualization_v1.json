@@ -3,19 +3,23 @@
   "title": "Specify a chart for completed revenue by category",
   "dataset_path": "datasets/synthetic_transactions.csv",
   "dataset_type": "synthetic",
-  "instruction": "Create a chart specification that compares total revenue across product categories using only transactions whose status is completed. Choose an appropriate chart type for comparing categories. Return a structured result with chart_type, x_field, y_field, aggregation, filters, sort_by, sort_direction, and data. The data field must map each category to its summed revenue. Sort categories from highest to lowest revenue. Do not include pending or cancelled transactions.",
+  "instruction": "Create a chart specification that compares total revenue across product categories using only transactions whose status is completed. Choose an appropriate chart type for comparing categories. Return a structured result with chart_type, x_field, y_field, aggregation, filters, sort_by, sort_direction, and data. The data field must map each category to its summed revenue. Sort categories from highest to lowest revenue. Do not include pending or cancelled transactions. Also return included_transactions: the transaction_id, category, and amount for every completed row used to calculate the chart, in source order.",
   "required_outputs": [
     "A suitable chart type for categorical revenue comparison",
     "Category on the x-axis and summed amount on the y-axis",
     "A completed-only status filter",
     "Category revenue values calculated from the dataset",
-    "Descending order by revenue"
+    "Descending order by revenue",
+    "A source-row evidence list containing every completed transaction used in the aggregation"
   ],
   "evaluation_checks": [
     "Chart type and field assignments are correct",
     "Aggregation and completed-only filter are correct",
     "All category revenue values are exact",
-    "Categories are sorted in descending revenue order"
+    "Categories are sorted in descending revenue order",
+    "The source-row evidence contains exactly the completed transactions and excludes pending and cancelled rows",
+    "Re-aggregating the submitted source rows reproduces every plotted category total",
+    "Every category is present exactly once and the chart order is descending by revenue"
   ],
-  "limitations": "The evaluator checks the chart specification and underlying values, not the rendered chart's visual quality, accessibility, labeling, or suitability for a particular audience. This is a small illustrative synthetic task."
+  "limitations": "The evaluator checks chart semantics, category coverage, plotted values, and submitted source-row evidence. It does not render or assess visual aesthetics, accessibility, label readability, or audience suitability. This is a small illustrative synthetic task."
 }
