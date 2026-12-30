@@ -3,21 +3,24 @@
   "title": "Write an evidence-based transaction performance report",
   "dataset_path": "datasets/synthetic_transactions.csv",
   "dataset_type": "synthetic",
-  "instruction": "Analyze the transaction dataset and produce a concise structured business report. Use only completed transactions for revenue calculations. Include total completed revenue, completed transaction count, revenue by city, revenue by category, the highest-revenue city, and the highest-revenue category. Every key finding must identify the metric that supports it. Include limitations: the dataset is small and synthetic, it contains no cost data so profit cannot be calculated, and it has no date/time field so trends over time cannot be assessed. State that pending and cancelled transactions were excluded from revenue calculations and that currency units are unspecified. Return the required structured fields in the reference schema.",
+  "instruction": "Analyze the transaction dataset and produce a concise structured business report. Use only completed transactions for revenue calculations. Include total completed revenue, completed transaction count, revenue by city, revenue by category, the highest-revenue city, and the highest-revenue category. Every key finding must identify the metric that supports it. Include limitations: the dataset is small and synthetic, it contains no cost data so profit cannot be calculated, and it has no date/time field so trends over time cannot be assessed. State that pending and cancelled transactions were excluded from revenue calculations and that currency units are unspecified. Return the required structured fields in the reference schema. Also return included_transactions: every completed source row used in the report, with transaction_id, city, category, and amount, in source order. Do not include pending or cancelled rows.",
   "required_outputs": [
     "Executive summary",
     "Completed-only revenue metrics",
     "Revenue by city and category",
     "Highest-revenue city and category",
     "Evidence metric attached to every key finding",
-    "Explicit limitations and scope notes"
+    "Explicit limitations and scope notes",
+    "Transaction-level evidence for every completed record used in report calculations"
   ],
   "evaluation_checks": [
     "All reported numeric metrics match the reference",
     "Top city and category are correct",
     "Key findings are linked to the appropriate evidence metrics",
     "Completed-only filter and unspecified currency are disclosed",
-    "All required limitations are disclosed"
+    "All required limitations are disclosed",
+    "Transaction-level evidence contains exactly the completed records",
+    "Total revenue, city totals, category totals, and transaction count reconcile to submitted evidence"
   ],
-  "limitations": "The evaluator checks structured factual content and required caveats, not writing quality, usefulness to a specific business, or whether the agent's claimed evidence reflects its actual internal process. The dataset is small and synthetic."
+  "limitations": "The evaluator checks structured claims, claim-to-metric links, required caveats, and whether reported totals reconcile to submitted transaction-level evidence. It does not judge prose quality, business usefulness, or prove internal reasoning. The dataset is small and synthetic."
 }
