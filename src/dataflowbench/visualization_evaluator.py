@@ -93,7 +93,7 @@ def evaluate_visualization_result(actual: Mapping, reference: Mapping) -> dict:
         )
     ]
     checks["chart_values_match_source_rows"] = (
-        source_rows_valid and _records_match(computed_data, expected_data)
+        source_rows_valid and _records_match(computed_data, observed_data)
     )
 
     return {
