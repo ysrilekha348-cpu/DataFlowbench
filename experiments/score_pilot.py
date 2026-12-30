@@ -32,6 +32,7 @@ def score_run(run_dir: Path, task: dict, reference: dict) -> dict:
         "run_id": run_dir.name,
         "task_id": task.get("task_id", ""),
         "response_file": response_path.name if response_path.exists() else "",
+        "_run_dir": str(run_dir),
     }
 
     metadata_path = run_dir / "metadata.json"
@@ -94,12 +95,12 @@ def main() -> int:
             writer.writerow({key: row.get(key, "") for key in columns})
 
     for row in rows:
-        score_path = args.runs_dir / row["model"] / row["task_id"] / row["run_id"] / "score.json"
-        # The run folder is the authoritative location; create it if it exists in the scan.
-        source = next((p for p in args.runs_dir.glob("*/*/*") if p.is_dir() and p.name == row["run_id"]), None)
-        if source is not None:
-            score_path = source / "score.json"
-            score_path.write_text(json.dumps(row, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        run_dir = Path(row["_run_dir"])
+        score_record = {key: value for key, value in row.items() if key != "_run_dir"}
+        (run_dir / "score.json").write_text(
+            json.dumps(score_record, indent=2, sort_keys=True) + "\\n",
+            encoding="utf-8",
+        )
 
     print(json.dumps({
         "runs_found": len(rows),
