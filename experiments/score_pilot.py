@@ -98,7 +98,7 @@ def main() -> int:
         run_dir = Path(row["_run_dir"])
         score_record = {key: value for key, value in row.items() if key != "_run_dir"}
         (run_dir / "score.json").write_text(
-            json.dumps(score_record, indent=2, sort_keys=True) + "\\n",
+            json.dumps(score_record, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
 
