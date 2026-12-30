@@ -14,5 +14,30 @@
     "completed": 10,
     "pending": 1,
     "cancelled": 1
-  }
+  },
+  "analysis_filter": "status == completed",
+  "included_transaction_ids": [
+    "TX001",
+    "TX002",
+    "TX003",
+    "TX004",
+    "TX005",
+    "TX007",
+    "TX008",
+    "TX009",
+    "TX010",
+    "TX011"
+  ],
+  "completed_amount_values": [
+    1200,
+    800,
+    500,
+    1500,
+    700,
+    900,
+    600,
+    400,
+    1100,
+    300
+  ]
 }
