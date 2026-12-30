@@ -9,8 +9,69 @@
   "sort_by": "amount",
   "sort_direction": "descending",
   "data": [
-    {"category": "Electronics", "amount": 4700},
-    {"category": "Grocery", "amount": 2400},
-    {"category": "Home", "amount": 900}
+    {
+      "category": "Electronics",
+      "amount": 4700
+    },
+    {
+      "category": "Grocery",
+      "amount": 2400
+    },
+    {
+      "category": "Home",
+      "amount": 900
+    }
+  ],
+  "included_transactions": [
+    {
+      "transaction_id": "TX001",
+      "category": "Electronics",
+      "amount": 1200
+    },
+    {
+      "transaction_id": "TX002",
+      "category": "Grocery",
+      "amount": 800
+    },
+    {
+      "transaction_id": "TX003",
+      "category": "Home",
+      "amount": 500
+    },
+    {
+      "transaction_id": "TX004",
+      "category": "Electronics",
+      "amount": 1500
+    },
+    {
+      "transaction_id": "TX005",
+      "category": "Grocery",
+      "amount": 700
+    },
+    {
+      "transaction_id": "TX007",
+      "category": "Electronics",
+      "amount": 900
+    },
+    {
+      "transaction_id": "TX008",
+      "category": "Grocery",
+      "amount": 600
+    },
+    {
+      "transaction_id": "TX009",
+      "category": "Home",
+      "amount": 400
+    },
+    {
+      "transaction_id": "TX010",
+      "category": "Electronics",
+      "amount": 1100
+    },
+    {
+      "transaction_id": "TX011",
+      "category": "Grocery",
+      "amount": 300
+    }
   ]
 }
