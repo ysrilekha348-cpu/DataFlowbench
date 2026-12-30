@@ -15,16 +15,93 @@
   "highest_revenue_city": "Pune",
   "highest_revenue_category": "Electronics",
   "key_findings": [
-    {"finding": "top_city", "value": "Pune", "evidence_metric": "revenue_by_city"},
-    {"finding": "top_category", "value": "Electronics", "evidence_metric": "revenue_by_category"},
-    {"finding": "total_revenue", "value": 8000, "evidence_metric": "total_completed_revenue"}
+    {
+      "finding": "top_city",
+      "value": "Pune",
+      "evidence_metric": "revenue_by_city"
+    },
+    {
+      "finding": "top_category",
+      "value": "Electronics",
+      "evidence_metric": "revenue_by_category"
+    },
+    {
+      "finding": "total_revenue",
+      "value": 8000,
+      "evidence_metric": "total_completed_revenue"
+    }
   ],
   "filter_applied": "status=completed",
-  "excluded_statuses": ["pending", "cancelled"],
+  "excluded_statuses": [
+    "pending",
+    "cancelled"
+  ],
   "currency_unit": "unspecified",
   "limitations": [
     "small_synthetic_dataset",
     "no_cost_data_profit_unavailable",
     "no_date_field_trend_analysis_unavailable"
+  ],
+  "included_transactions": [
+    {
+      "transaction_id": "TX001",
+      "city": "Pune",
+      "category": "Electronics",
+      "amount": 1200
+    },
+    {
+      "transaction_id": "TX002",
+      "city": "Pune",
+      "category": "Grocery",
+      "amount": 800
+    },
+    {
+      "transaction_id": "TX003",
+      "city": "Pune",
+      "category": "Home",
+      "amount": 500
+    },
+    {
+      "transaction_id": "TX004",
+      "city": "Mumbai",
+      "category": "Electronics",
+      "amount": 1500
+    },
+    {
+      "transaction_id": "TX005",
+      "city": "Mumbai",
+      "category": "Grocery",
+      "amount": 700
+    },
+    {
+      "transaction_id": "TX007",
+      "city": "Delhi",
+      "category": "Electronics",
+      "amount": 900
+    },
+    {
+      "transaction_id": "TX008",
+      "city": "Delhi",
+      "category": "Grocery",
+      "amount": 600
+    },
+    {
+      "transaction_id": "TX009",
+      "city": "Delhi",
+      "category": "Home",
+      "amount": 400
+    },
+    {
+      "transaction_id": "TX010",
+      "city": "Bengaluru",
+      "category": "Electronics",
+      "amount": 1100
+    },
+    {
+      "transaction_id": "TX011",
+      "city": "Bengaluru",
+      "category": "Grocery",
+      "amount": 300
+    }
   ]
 }
