@@ -9,13 +9,19 @@
     "Mean, median, minimum, and maximum completed transaction amount",
     "Completed transaction counts for every product category",
     "Original dataset row counts for completed, pending, and cancelled statuses",
-    "A clear distinction between the completed-only numeric analysis and all-row status counts"
+    "A clear distinction between the completed-only numeric analysis and all-row status counts",
+    "The exact transaction IDs included in completed-only analysis, in source order",
+    "The exact amount values used for completed-only descriptive statistics, in source order",
+    "The explicit row filter used for the numeric and category analysis"
   ],
   "evaluation_checks": [
     "All descriptive statistics match the reference values",
     "All category counts match the reference values",
     "All original status counts match the reference values",
-    "The completed-only filter is applied to numeric and category analysis"
+    "The completed-only filter is applied to numeric and category analysis",
+    "Included transaction IDs exclude pending and cancelled rows",
+    "Amount evidence exactly matches the amounts in the selected completed rows",
+    "The declared analysis filter explicitly selects completed transactions"
   ],
-  "limitations": "Small illustrative synthetic dataset. The task evaluates descriptive summaries, not causal reasoning or statistical significance."
+  "limitations": "Small illustrative synthetic dataset. The evaluator now checks row-selection evidence and source amounts as well as summary statistics, but this does not establish general benchmark validity or evaluate free-form explanation quality."
 }
