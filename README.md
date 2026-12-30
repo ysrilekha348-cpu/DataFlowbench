@@ -5,8 +5,10 @@
 ## Motivation
 AI systems can produce plausible summaries and charts while making mistakes in data cleaning, calculations, or interpretation. DataFlowBench is an early research project exploring how to evaluate whether agents complete multi-step data-analysis tasks correctly, reproducibly, and transparently.
 
-## Research question
-How can we measure the reliability of AI agents across complete data-analysis workflows, rather than judging only the final answer?
+## Working research question
+How can a transparent, artifact-based evaluation protocol measure correctness, data integrity, and evidence traceability across structured business-analytics workflows, and what failures are missed when evaluation considers only final answers?
+
+This is a provisional research direction, not an established novelty claim. See [related work and research positioning](docs/related-work-and-research-positioning.md) for the preliminary literature review and limitations.
 
 ## Planned task families
 - Dataset understanding and profiling
