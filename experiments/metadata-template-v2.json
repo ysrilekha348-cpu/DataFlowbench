@@ -1,0 +1,21 @@
+{
+  "experiment_id": "pilot-revenue-by-city-001",
+  "run_id": "REPLACE_WITH_UNIQUE_RUN_ID",
+  "agent": "ChatGPT | Gemini | Claude",
+  "provider": "OpenAI | Google | Anthropic",
+  "exact_model_version": "RECORD_EXACT_LABEL_OR_UNKNOWN",
+  "access_date_utc": "YYYY-MM-DD",
+  "task_id": "revenue-by-city-v1",
+  "prompt_path": "experiments/first-run/revenue-by-city-v1/prompt.md",
+  "dataset_version": "embedded-in-prompt-v1",
+  "fresh_conversation": true,
+  "reference_answer_exposed": false,
+  "tools_enabled": "RECORD_OR_UNKNOWN",
+  "generation_settings": "RECORD_OR_UNKNOWN",
+  "retry_count": 0,
+  "latency_seconds": null,
+  "raw_response_file": "submission.json",
+  "score_file": "score.json",
+  "completion_status": "pending",
+  "notes": "Do not enter a score until the raw response has been evaluated."
+}
