@@ -1,0 +1,14 @@
+{
+  "status": "scored_under_v2",
+  "evaluator": "revenue-by-city-v2",
+  "score": 1,
+  "passed": true,
+  "checks": {
+    "city_totals_correct": true,
+    "highest_revenue_city_correct": true,
+    "exclusion_rule_reported": true
+  },
+  "note": "Re-scored transparently under the clarified v2 contract. The original score.json remains unchanged and records the v1 result.",
+  "model": "claude",
+  "run_id": "claude-001"
+}
