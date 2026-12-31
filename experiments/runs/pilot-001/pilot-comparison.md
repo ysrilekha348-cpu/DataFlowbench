@@ -2,25 +2,35 @@
 
 Only collected and scored runs are included. This report does not establish general model superiority.
 
-| Model | Version | Total runs | Scored | Valid JSON | Format failures | Missing | Mean score | Full-pass rate |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| ChatGPT (exact model/version not recorded) | not recorded | 1 | 1 | 1 | 0 | 0 | 0.667 | 0.0% |
-| Claude (exact model/version not recorded) | not recorded | 1 | 1 | 1 | 0 | 0 | 0.667 | 0.0% |
-| Gemini (exact model/version not recorded) | not recorded | 1 | 1 | 1 | 0 | 0 | 0.667 | 0.0% |
+## Original task contract (v1)
 
-## Interpretation
+| Model | Version | Runs | Mean score | Full-pass rate |
+|---|---|---:|---:|---:|
+| ChatGPT (exact model/version not recorded) | not recorded | 1 | 0.667 | 0.0% |
+| Claude (exact model/version not recorded) | not recorded | 1 | 0.667 | 0.0% |
+| Gemini (exact model/version not recorded) | not recorded | 1 | 0.667 | 0.0% |
 
-All three collected responses returned the correct completed-revenue totals for all four cities and correctly identified Pune as the highest-revenue city. All three represented the pending and cancelled transactions as a list of excluded records. The current evaluator instead checks whether `excluded_pending_and_cancelled` is exactly the boolean `true`. Consequently, each response passed two of the three checks (score 0.667) and did not achieve a full pass.
+Under v1, all three responses returned the correct completed-revenue totals and correctly identified Pune. Each represented the excluded pending/cancelled transactions as a list. The v1 evaluator required the field `excluded_pending_and_cancelled` to be exactly boolean `true`, although the task instruction only requested a "short note" that such rows were excluded. The resulting 0.667 scores are preserved in each run's original `score.json`.
 
-This failure should not be interpreted as evidence that the models included pending or cancelled transactions in the revenue totals: each response reported the correct completed-only totals and identified the excluded records. It exposes a task-contract/evaluator mismatch: the task instruction asks for a "short note" that pending and cancelled rows were excluded, while the evaluator requires one exact boolean representation. The evaluator is stricter than the natural-language task specification.
+## Clarified task contract (v2) — separate re-score
 
-A fair next step is to version the task contract and evaluator together, explicitly specifying the accepted output schema. The existing scores should remain preserved as scores under the original evaluator; any revised semantic or schema-aware scoring should be reported separately and rerun transparently.
+| Model | Runs | Mean score | Full-pass rate |
+|---|---:|---:|---:|
+| ChatGPT | 1 | 1.000 | 100% |
+| Claude | 1 | 1.000 | 100% |
+| Gemini | 1 | 1.000 | 100% |
 
-This is a pilot observation from one response per provider, not evidence that the models are equivalent or that any model is generally better. Exact model versions were not recorded. Additional independent repeated runs and a broader task set are required before drawing stronger conclusions.
+Version 2 explicitly accepts either boolean `true` or a complete list of excluded transaction IDs with their correct statuses. All three collected responses supplied the complete excluded transaction list (TX006 pending; TX012 cancelled), so each passes all three v2 checks. Separate `score-v2.json` files preserve these re-scored results; the original v1 scores have not been overwritten.
 
-## Data and scoring limitations
+## Interpretation and limitations
 
-- The raw responses, run metadata, and scores are preserved in each provider's run directory.
-- All three responses are valid JSON. The failed check concerns the required value/representation of the exclusion field, not JSON parsing.
-- The current scores use the existing evaluator unchanged. No retrospective score adjustment has been made.
-- The pilot has only one run per provider and uses a small synthetic dataset.
+The pilot exposed a specification/evaluator alignment problem: a rigid output representation caused semantically adequate exclusion evidence to fail. Version 2 makes the accepted alternatives explicit and tests both forms, while rejecting incomplete or incorrect exclusion lists. This illustrates why benchmark instructions, schemas, and evaluators must define the same contract.
+
+This is one run per provider on one small synthetic task. Exact model versions were not recorded. Equal scores do not establish model equivalence or general performance. Additional independent repeated runs, broader tasks, and external validation are needed before stronger conclusions.
+
+## Reproducibility
+
+- Original raw responses and metadata are preserved in each provider's run directory.
+- Original v1 scores remain in `score.json`; v2 re-scores are in `score-v2.json`.
+- The v2 task, reference, and JSON schema are in `benchmark/tasks/revenue_by_city_v2*`.
+- The v1 task/evaluator and v1 pilot scores remain available for historical comparison.
