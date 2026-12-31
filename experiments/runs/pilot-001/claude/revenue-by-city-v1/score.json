@@ -1,0 +1,15 @@
+{
+  "model": "Claude (exact model/version not recorded)",
+  "model_version": "not recorded",
+  "run_id": "claude-001",
+  "task_id": "revenue-by-city-v1",
+  "response_file": "response.txt",
+  "status": "scored",
+  "score": 0.6666666666666666,
+  "passed": false,
+  "checks": {
+    "city_totals_correct": true,
+    "highest_revenue_city_correct": true,
+    "exclusion_rule_reported": false
+  }
+}
