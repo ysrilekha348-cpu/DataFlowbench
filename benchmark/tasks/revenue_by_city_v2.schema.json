@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "revenue_by_city",
+    "highest_revenue_city",
+    "excluded_pending_and_cancelled"
+  ],
+  "properties": {
+    "revenue_by_city": {
+      "type": "object",
+      "required": [
+        "Pune",
+        "Mumbai",
+        "Delhi",
+        "Bengaluru"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "Pune": {
+          "type": "number"
+        },
+        "Mumbai": {
+          "type": "number"
+        },
+        "Delhi": {
+          "type": "number"
+        },
+        "Bengaluru": {
+          "type": "number"
+        }
+      }
+    },
+    "highest_revenue_city": {
+      "type": "string",
+      "enum": [
+        "Pune",
+        "Mumbai",
+        "Delhi",
+        "Bengaluru"
+      ]
+    },
+    "excluded_pending_and_cancelled": {
+      "oneOf": [
+        {
+          "type": "boolean",
+          "const": true
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "transaction_id",
+              "status"
+            ],
+            "properties": {
+              "transaction_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "cancelled"
+                ]
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      ]
+    }
+  },
+  "additionalProperties": false
+}
