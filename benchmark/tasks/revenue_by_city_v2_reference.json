@@ -1,0 +1,20 @@
+{
+  "task_id": "revenue-by-city-v2",
+  "included_status": "completed",
+  "revenue_by_city": {
+    "Pune": 2500,
+    "Mumbai": 2200,
+    "Delhi": 1900,
+    "Bengaluru": 1400
+  },
+  "highest_revenue_city": "Pune",
+  "excluded_transactions": [
+    "TX006",
+    "TX012"
+  ],
+  "excluded_transaction_statuses": {
+    "TX006": "pending",
+    "TX012": "cancelled"
+  },
+  "currency": "unspecified_units"
+}
