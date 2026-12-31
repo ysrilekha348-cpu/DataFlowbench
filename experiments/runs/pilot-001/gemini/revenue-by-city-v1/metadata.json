@@ -1,0 +1,11 @@
+{
+  "run_id": "gemini-001",
+  "provider": "Gemini",
+  "model": "Gemini (exact model/version not recorded)",
+  "task_id": "revenue-by-city-v1",
+  "experiment_id": "pilot-001",
+  "fresh_conversation": true,
+  "reference_answer_exposed": false,
+  "collection_date": "2027-01-01",
+  "notes": "User-provided raw response copied unchanged. Exact Gemini model/version was not visible in the supplied response."
+}
