@@ -1,0 +1,19 @@
+{
+  "task_id": "revenue-by-city-v2",
+  "title": "Calculate completed transaction revenue by city (schema-aware exclusions)",
+  "dataset_path": "datasets/synthetic_transactions.csv",
+  "dataset_type": "synthetic",
+  "instruction": "Using the supplied transaction data, calculate total revenue for each city using only rows whose status is completed. Exclude pending and cancelled transactions. Return revenue_by_city and highest_revenue_city. For excluded_pending_and_cancelled, you may either return boolean true to confirm exclusion, or return a list of excluded transaction objects. Each object must include transaction_id and status; include every excluded pending/cancelled transaction exactly once and no others.",
+  "required_outputs": [
+    "A total completed revenue value for every city",
+    "The city with the highest completed revenue",
+    "An explicit exclusion confirmation: boolean true, or a complete list of excluded transaction IDs and their statuses"
+  ],
+  "evaluation_checks": [
+    "All four cities are included exactly once",
+    "Each city total matches the reference answer",
+    "The highest-revenue city is correctly identified",
+    "Exclusion confirmation is true or lists exactly the known excluded transaction IDs with their correct pending/cancelled statuses"
+  ],
+  "limitations": "Version 2 clarifies acceptable exclusion evidence. It is a small illustrative synthetic task and is not validated as a benchmark item. Version 1 scores remain unchanged and are not directly interchangeable with version 2 scores."
+}
