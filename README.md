@@ -77,4 +77,4 @@ The current repository is a starting point, not a validated benchmark. Sample co
 To be selected before public release.
 
 ## Comparing AI agents
-Before running model comparisons, follow the [AI agent evaluation protocol](docs/agent-evaluation-protocol.md). Run metadata template and storage guidance are in [`experiments/`](experiments/README.md). No cross-agent results are claimed yet.
+Before running model comparisons, follow the [AI agent evaluation protocol](docs/agent-evaluation-protocol.md). Run metadata template and storage guidance are in [`experiments/`](experiments/README.md). No cross-agent results are claimed yet. For the exact collection steps and folder layout, see the [quick-start pilot guide](experiments/QUICK_START_PILOT.md).
