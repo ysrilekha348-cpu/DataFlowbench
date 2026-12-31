@@ -25,7 +25,7 @@ This is a provisional research direction, not an established novelty claim. See 
 - **Communication:** Are assumptions, limitations, and findings explained clearly?
 
 ## Current illustrative tasks
-- `revenue-by-city-v1`: aggregate completed transaction revenue by city.
+- `revenue-by-city-v1`: original strict-boolean exclusion contract, retained for reproducibility.\n- `revenue-by-city-v2`: clarified schema-aware exclusion evidence (boolean confirmation or complete excluded-transaction list).
 - `ticket-data-quality-v1`: audit row counts, duplicate ticket IDs, and missing priority values.
 - `data-cleaning-v1` and `exploratory-analysis-v1`: test data cleaning and descriptive analysis.
 - `visualization-v1` and `business-report-v1`: test chart specifications and evidence-based reporting.
@@ -77,4 +77,4 @@ The current repository is a starting point, not a validated benchmark. Sample co
 To be selected before public release.
 
 ## Comparing AI agents
-Before running model comparisons, follow the [AI agent evaluation protocol](docs/agent-evaluation-protocol.md). Run metadata template and storage guidance are in [`experiments/`](experiments/README.md). No cross-agent results are claimed yet. For the exact collection steps and folder layout, see the [quick-start pilot guide](experiments/QUICK_START_PILOT.md).
+Before running model comparisons, follow the [AI agent evaluation protocol](docs/agent-evaluation-protocol.md). Run metadata template and storage guidance are in [`experiments/`](experiments/README.md). No cross-agent results are claimed yet. For the exact collection steps and folder layout, see the [quick-start pilot guide](experiments/QUICK_START_PILOT.md). The initial three-provider pilot and its versioned v1/v2 scoring comparison are documented in [pilot-comparison.md](experiments/runs/pilot-001/pilot-comparison.md).
