@@ -63,3 +63,49 @@ def test_boolean_is_not_accepted_as_integer_count():
     actual = {**TICKET_CORRECT, "total_rows": True}
     result = evaluate_ticket_quality_result(actual, TICKET_REFERENCE)
     assert result["checks"]["total_rows"] is False
+
+def test_revenue_v2_accepts_boolean_exclusion_flag():
+    from dataflowbench.evaluator import evaluate_revenue_result_v2
+    result = evaluate_revenue_result_v2(CORRECT, {
+        **REFERENCE,
+        "excluded_transactions": ["TX006", "TX012"],
+        "excluded_transaction_statuses": {"TX006": "pending", "TX012": "cancelled"},
+    })
+    assert result["passed"] is True
+
+
+def test_revenue_v2_accepts_exact_excluded_transaction_evidence():
+    from dataflowbench.evaluator import evaluate_revenue_result_v2
+    actual = {
+        **CORRECT,
+        "excluded_pending_and_cancelled": [
+            {"transaction_id": "TX006", "status": "pending"},
+            {"transaction_id": "TX012", "status": "cancelled"},
+        ],
+    }
+    reference = {
+        **REFERENCE,
+        "excluded_transactions": ["TX006", "TX012"],
+        "excluded_transaction_statuses": {"TX006": "pending", "TX012": "cancelled"},
+    }
+    result = evaluate_revenue_result_v2(actual, reference)
+    assert result["checks"]["exclusion_rule_reported"] is True
+    assert result["passed"] is True
+
+
+def test_revenue_v2_rejects_wrong_or_incomplete_exclusion_evidence():
+    from dataflowbench.evaluator import evaluate_revenue_result_v2
+    actual = {
+        **CORRECT,
+        "excluded_pending_and_cancelled": [
+            {"transaction_id": "TX006", "status": "pending"}
+        ],
+    }
+    reference = {
+        **REFERENCE,
+        "excluded_transactions": ["TX006", "TX012"],
+        "excluded_transaction_statuses": {"TX006": "pending", "TX012": "cancelled"},
+    }
+    result = evaluate_revenue_result_v2(actual, reference)
+    assert result["checks"]["exclusion_rule_reported"] is False
+    assert result["passed"] is False
