@@ -1,0 +1,2 @@
+model,model_version,run_id,task_id,status,score,passed,response_file
+"Gemini (exact model/version not recorded)",not recorded,gemini-001,revenue-by-city-v1,scored,0.6666666666666666,False,response.txt
