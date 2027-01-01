@@ -6,7 +6,8 @@ from pathlib import Path
 from collections.abc import Mapping
 
 from dataflowbench.evaluator import (
-    evaluate_revenue_result,\n    evaluate_revenue_result_v2,
+    evaluate_revenue_result,
+    evaluate_revenue_result_v2,
     evaluate_ticket_quality_result,
 )
 from dataflowbench.category_evaluator import evaluate_category_revenue_result
@@ -17,7 +18,8 @@ from dataflowbench.business_report_evaluator import evaluate_business_report_res
 
 
 EVALUATORS = {
-    "revenue-by-city-v1": evaluate_revenue_result,\n    "revenue-by-city-v2": evaluate_revenue_result_v2,
+    "revenue-by-city-v1": evaluate_revenue_result,
+    "revenue-by-city-v2": evaluate_revenue_result_v2,
     "ticket-data-quality-v1": evaluate_ticket_quality_result,
     "revenue-by-category-v1": evaluate_category_revenue_result,
     "data-cleaning-v1": evaluate_data_cleaning_result,
