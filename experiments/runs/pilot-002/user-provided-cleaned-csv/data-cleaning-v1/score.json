@@ -1,0 +1,16 @@
+{
+  "task_id": "data-cleaning-v1",
+  "evaluator": "src/dataflowbench/cleaning_evaluator.py",
+  "score": 0.8571428571428571,
+  "passed": false,
+  "checks": {
+    "output_rows_correct": true,
+    "duplicate_rows_removed_correct": false,
+    "missing_customer_name_correct": true,
+    "missing_city_correct": true,
+    "invalid_or_missing_amount_correct": true,
+    "normalized_status_values_correct": true,
+    "cleaned_records_correct": true
+  },
+  "interpretation": "Six of seven checks pass against the original data-cleaning-v1 reference. The only failure is duplicate_rows_removed: this supplied CSV contains no duplicate row, so the generated output correctly reports 0 for this altered input, while the original benchmark reference expects 1. This score must not be interpreted as a model performance result because the input differs from the benchmark dataset and the output was assistant-generated after reference details had been discussed."
+}
