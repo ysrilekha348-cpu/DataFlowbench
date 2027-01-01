@@ -5,8 +5,10 @@ import pytest
 from dataflowbench.run import EVALUATORS, evaluate_files, evaluate_task
 
 
-def test_all_seven_task_families_are_registered():
-    assert len(EVALUATORS) == 7
+def test_all_registered_task_versions_are_available():
+    assert len(EVALUATORS) == 8
+    assert "revenue-by-city-v1" in EVALUATORS
+    assert "revenue-by-city-v2" in EVALUATORS
     assert "business-report-v1" in EVALUATORS
     assert "visualization-v1" in EVALUATORS
 
