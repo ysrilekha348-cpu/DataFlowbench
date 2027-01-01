@@ -28,12 +28,35 @@ def _same_value(actual, expected):
     return type(actual) is type(expected) and actual == expected
 
 
-def evaluate_data_cleaning_result(actual: Mapping, reference: Mapping) -> dict:
-    """Check summary metrics, normalized values, and every cleaned output row.
+def _normalize_missing_text_fields(records):
+    """Treat JSON null and blank source fields as equivalent for name/city only."""
+    if not isinstance(records, list):
+        return records
+    normalized = []
+    for record in records:
+        if not isinstance(record, Mapping):
+            normalized.append(record)
+            continue
+        item = dict(record)
+        for field in ("customer_name", "city"):
+            if item.get(field) is None:
+                item[field] = ""
+        normalized.append(item)
+    return normalized
 
-    The cleaned-record comparison is exact and order-sensitive. It verifies
-    field values, retained rows, duplicate removal, and null handling together.
+
+def evaluate_data_cleaning_result(actual: Mapping, reference: Mapping) -> dict:
+    """Evaluate the documented nested response and legacy flat response formats.
+
+    Accepts cleaned_data or cleaned_records; metrics may be nested under
+    summary_metrics/summary or supplied at the top level. Missing text fields
+    may be represented as null or empty strings, consistent with the task's
+    instruction not to impute missing values.
     """
+    summary = actual.get("summary_metrics", actual.get("summary", actual))
+    if not isinstance(summary, Mapping):
+        summary = {}
+
     metric_keys = (
         "output_rows",
         "duplicate_rows_removed",
@@ -43,14 +66,14 @@ def evaluate_data_cleaning_result(actual: Mapping, reference: Mapping) -> dict:
     )
     checks = {}
     for key in metric_keys:
-        value = actual.get(key)
+        value = summary.get(key)
         checks[f"{key}_correct"] = (
             isinstance(value, int)
             and not isinstance(value, bool)
             and value == reference[key]
         )
 
-    observed_statuses = actual.get("normalized_status_values")
+    observed_statuses = summary.get("normalized_status_values")
     expected_statuses = reference["normalized_status_values"]
     checks["normalized_status_values_correct"] = (
         isinstance(observed_statuses, list)
@@ -58,8 +81,11 @@ def evaluate_data_cleaning_result(actual: Mapping, reference: Mapping) -> dict:
         and len(observed_statuses) == len(expected_statuses)
         and sorted(observed_statuses) == expected_statuses
     )
+
+    observed_records = actual.get("cleaned_data", actual.get("cleaned_records"))
+    observed_records = _normalize_missing_text_fields(observed_records)
     checks["cleaned_records_correct"] = _same_value(
-        actual.get("cleaned_records"),
+        observed_records,
         reference["cleaned_records"],
     )
 
