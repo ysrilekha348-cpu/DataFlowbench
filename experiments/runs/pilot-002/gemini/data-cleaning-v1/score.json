@@ -1,0 +1,19 @@
+{
+  "model": "Gemini",
+  "model_version": "unknown",
+  "run_id": "gemini-cleaning-001",
+  "task_id": "data-cleaning-v1",
+  "status": "scored",
+  "score": 0.8571428571428571,
+  "passed": false,
+  "checks": {
+    "output_rows_correct": true,
+    "duplicate_rows_removed_correct": true,
+    "missing_customer_name_correct": true,
+    "missing_city_correct": true,
+    "invalid_or_missing_amount_correct": true,
+    "normalized_status_values_correct": false,
+    "cleaned_records_correct": true
+  },
+  "scoring_note": "Six of seven evaluator checks passed. The cleaned records and five numeric metrics are correct. The normalized_status_values field was returned as the number 7, but the task contract requests the list of distinct normalized status strings: [cancelled, completed, pending]."
+}
