@@ -1,0 +1,10 @@
+{
+  "provider": "ChatGPT",
+  "model_version": "unknown",
+  "date": "2027-01-01",
+  "run_id": "chatgpt-cleaning-001",
+  "fresh_conversation": "not independently confirmed",
+  "reference_answer_exposed": false,
+  "raw_response_preserved": true,
+  "notes": "Response supplied by user after using the Pilot 002 prompt. Model version and fresh-conversation status were not independently verified."
+}
