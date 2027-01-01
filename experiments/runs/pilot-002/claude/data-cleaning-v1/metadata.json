@@ -1,0 +1,12 @@
+{
+  "experiment_id": "pilot-002",
+  "task_id": "data-cleaning-v1",
+  "provider": "Claude",
+  "model_version": "unknown",
+  "run_id": "claude-cleaning-001",
+  "run_date": "2027-01-01",
+  "fresh_conversation": "not independently confirmed",
+  "reference_answer_exposed": false,
+  "raw_response_preserved": true,
+  "notes": "User supplied the complete response after being given the Pilot 002 prompt. The prompt explicitly specified that normalized_status_values must be a list of distinct strings, not a count. Missing customer_name and city are represented as empty strings; current evaluator treats these as equivalent to null."
+}
