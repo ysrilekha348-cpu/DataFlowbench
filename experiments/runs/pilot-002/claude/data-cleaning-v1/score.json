@@ -1,0 +1,20 @@
+{
+  "experiment_id": "pilot-002",
+  "task_id": "data-cleaning-v1",
+  "provider": "Claude",
+  "run_id": "claude-cleaning-001",
+  "score": 1,
+  "checks_passed": 7,
+  "checks_total": 7,
+  "passed": true,
+  "checks": {
+    "output_rows_correct": true,
+    "duplicate_rows_removed_correct": true,
+    "missing_customer_name_correct": true,
+    "missing_city_correct": true,
+    "invalid_or_missing_amount_correct": true,
+    "normalized_status_values_correct": true,
+    "cleaned_records_correct": true
+  },
+  "notes": "All seven checks pass under the current evaluator. Empty strings for missing customer_name and city are accepted as equivalent to null. This is one user-supplied model response, not evidence of general model performance."
+}
