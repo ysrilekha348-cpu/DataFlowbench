@@ -1,0 +1,15 @@
+{
+  "task_id": "data-cleaning-v1",
+  "score": 1,
+  "passed": true,
+  "checks": {
+    "output_rows_correct": true,
+    "duplicate_rows_removed_correct": true,
+    "missing_customer_name_correct": true,
+    "missing_city_correct": true,
+    "invalid_or_missing_amount_correct": true,
+    "normalized_status_values_correct": true,
+    "cleaned_records_correct": true
+  },
+  "scoring_note": "Scored against the updated evaluator contract. JSON null for missing customer_name/city is accepted as equivalent to the blank source fields; the task explicitly prohibits imputation."
+}
