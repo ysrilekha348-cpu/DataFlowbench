@@ -1,0 +1,22 @@
+{
+  "cleaned_data": [
+    {"order_id": "O001", "customer_name": "Asha", "city": "Pune", "amount": 1200, "status": "completed"},
+    {"order_id": "O002", "customer_name": "Ravi", "city": "Mumbai", "amount": 850, "status": "completed"},
+    {"order_id": "O003", "customer_name": null, "city": "Delhi", "amount": 600, "status": "pending"},
+    {"order_id": "O004", "customer_name": "Neha", "city": "Pune", "amount": null, "status": "completed"},
+    {"order_id": "O005", "customer_name": "Imran", "city": null, "amount": 450, "status": "cancelled"},
+    {"order_id": "O006", "customer_name": "Meera", "city": "Chennai", "amount": 700, "status": "completed"},
+    {"order_id": "O007", "customer_name": "Kiran", "city": "Delhi", "amount": 900, "status": "completed"},
+    {"order_id": "O008", "customer_name": "Dev", "city": "Mumbai", "amount": null, "status": "pending"},
+    {"order_id": "O009", "customer_name": "Sara", "city": "Jaipur", "amount": 500, "status": "completed"}
+  ],
+  "summary_metrics": {
+    "output_rows": 9,
+    "duplicate_rows_removed": 1,
+    "missing_customer_name": 1,
+    "missing_city": 1,
+    "invalid_or_missing_amount": 2,
+    "normalized_status_values": ["completed", "pending", "cancelled"]
+  },
+  "data_integrity_note": "Exact duplicate rows were removed, keeping the first occurrence. Whitespace was trimmed from customer names, cities, and statuses. Status values were converted to lowercase. Blank and nonnumeric amounts were converted to null. Missing customer names and cities were preserved as null. No rows were deleted because of missing or invalid fields."
+}
