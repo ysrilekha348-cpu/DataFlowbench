@@ -1,0 +1,12 @@
+{
+  "experiment_id": "pilot-002-user-provided-input",
+  "task_id": "data-cleaning-v1",
+  "provider": "ChatGPT-assisted user-provided submission",
+  "model_version": "not recorded",
+  "date": "2027-01-01",
+  "run_id": "user-cleaned-csv-001",
+  "fresh_conversation": "not applicable",
+  "reference_answer_exposed": true,
+  "raw_response_preserved": false,
+  "notes": "Diagnostic scoring only. User supplied a CSV that was already partly cleaned: the duplicate O007 row was absent and O004's nonnumeric not_available amount had already become blank. The assistant generated the JSON output. This is not an independent model run and is not comparable to the original provider pilot."
+}
